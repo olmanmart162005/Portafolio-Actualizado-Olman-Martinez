@@ -8,7 +8,7 @@ const raiz = document.documentElement;
 raiz.classList.toggle('quieto', !mueve);
 
 // ---------- contenido
-$('#anillo').innerHTML = proyectos.map((p, i) => `<div style="--i:${i};--n:${proyectos.length}"><img src="/img/${p.id}-m.webp" width="380" height="791" alt=""><img src="/img/iphone-atras.webp" width="380" height="791" alt=""></div>`).join('');
+$('#anillo').innerHTML = proyectos.map((p, i) => `<div style="--i:${i};--n:${proyectos.length}"><img src="/img/${p.a}-m.webp" width="380" height="791" alt=""><img src="/img/iphone-atras.webp" width="380" height="791" alt=""></div>`).join('');
 $('#lista-serv').innerHTML = servicios.map(([t, d]) => `<li><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
 const cora = 'M12 20.6C5.2 15.6 2.5 12.3 2.5 8.6 2.5 5.7 4.7 3.6 7.4 3.6c1.9 0 3.6 1 4.6 2.7 1-1.7 2.7-2.7 4.6-2.7 2.7 0 4.9 2.1 4.9 5 0 3.7-2.7 7-9.5 12Z';
 $('#grid').innerHTML = proyectos.map(p => `<li data-c="${p.c.join('|')}" data-q="${(p.n + ' ' + p.t + ' ' + p.c.join(' ') + ' ' + p.d).toLowerCase()}"><div class="disp">${p.u ? `<a class="foto" href="${p.u}" target="_blank" rel="noopener" aria-label="Abrir ${p.n}">` : '<div class="foto">'}<img src="/img/${p.id}.webp" width="1280" height="800" loading="lazy" alt="Pantalla de ${p.n}">${p.u ? '</a>' : '</div>'}<img class="fon" src="/img/${p.id}-m.webp" width="380" height="791" loading="lazy" alt="${p.n} en iPhone"></div><div class="pie"><div><h3>${p.n}</h3><p class="tipo">${p.t}</p><p>${p.d}</p></div>
