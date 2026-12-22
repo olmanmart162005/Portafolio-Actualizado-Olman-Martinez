@@ -1,7 +1,7 @@
 // API pública de OM Studio (Neon Function): guarda mensajes y "me gusta".
 import { createHash } from "node:crypto";
 const DB = process.env.DATABASE_URL;
-const P = ["ks-store","madrigales","vive-y-canta","bufete","elixpix","deeremax","rega","pollo-crispy"];
+const P = ["ks-store","madrigales","nani-cake","vive-y-canta","bufete","elixpix","deeremax","rega","pollo-crispy"];
 const sql = async (query, params = []) => {
   const r = await fetch(`https://${new URL(DB).hostname}/sql`, { method: "POST", headers: { "Neon-Connection-String": DB }, body: JSON.stringify({ query, params }) });
   if (!r.ok) throw new Error("sql " + r.status + " " + (await r.text()).slice(0, 200));

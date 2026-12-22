@@ -8,11 +8,11 @@ const raiz = document.documentElement;
 raiz.classList.toggle('quieto', !mueve);
 
 // ---------- contenido
-$('#anillo').innerHTML = proyectos.map((p, i) => `<div style="--i:${i}"><img src="/img/${p.id}-s.webp" width="560" height="350" alt=""><img src="/img/${p.id}-s.webp" width="560" height="350" alt=""></div>`).join('');
+$('#anillo').innerHTML = proyectos.map((p, i) => `<div style="--i:${i};--n:${proyectos.length}"><img src="/img/${p.id}-s.webp" width="560" height="350" alt=""><img src="/img/${p.id}-s.webp" width="560" height="350" alt=""></div>`).join('');
 $('#lista-serv').innerHTML = servicios.map(([t, d]) => `<li><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
 $('#ops').innerHTML = ['Página web', 'Tienda', 'Sistema', 'Otra cosa'].map((o, i) => `<label><input type="radio" name="servicio" value="${o}" ${i ? '' : 'checked'}><span>${o}</span></label>`).join('');
 const cora = 'M12 20.6C5.2 15.6 2.5 12.3 2.5 8.6 2.5 5.7 4.7 3.6 7.4 3.6c1.9 0 3.6 1 4.6 2.7 1-1.7 2.7-2.7 4.6-2.7 2.7 0 4.9 2.1 4.9 5 0 3.7-2.7 7-9.5 12Z';
-$('#grid').innerHTML = proyectos.map(p => `<li data-c="${p.c}" data-q="${(p.n + ' ' + p.c + ' ' + p.d).toLowerCase()}"><a class="foto" href="${p.u}" target="_blank" rel="noopener" aria-label="Abrir ${p.n}"><img src="/img/${p.id}.webp" width="1280" height="800" loading="lazy" alt="Pantalla de ${p.n}"></a><div class="pie"><div><h3>${p.n}</h3><p>${p.d}</p></div>
+$('#grid').innerHTML = proyectos.map(p => `<li data-c="${p.c.join('|')}" data-q="${(p.n + ' ' + p.t + ' ' + p.c.join(' ') + ' ' + p.d).toLowerCase()}">${p.u ? `<a class="foto" href="${p.u}" target="_blank" rel="noopener" aria-label="Abrir ${p.n}">` : '<div class="foto">'}<img src="/img/${p.id}.webp" width="1280" height="800" loading="lazy" alt="Pantalla de ${p.n}">${p.u ? '</a>' : '</div>'}<div class="pie"><div><h3>${p.n}</h3><p class="tipo">${p.t}</p><p>${p.d}</p></div>
 <button class="cor" data-id="${p.id}" aria-pressed="false" aria-label="Me gusta ${p.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="c-${p.id}"><path d="${cora}"/></clipPath><g clip-path="url(#c-${p.id})"><path class="liq" d="M-24 4q3-2.4 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0V30H-24Z"/></g><path class="bor" d="${cora}"/></svg><span></span></button></div></li>`).join('');
 
 // ---------- esqueleto que revela
@@ -21,11 +21,11 @@ const vis = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecti
 $$('.foto').forEach(f => vis.observe(f));
 
 // ---------- pestaña deslizante + búsqueda
-const cats = ['Todos', 'Tiendas', 'Sistemas', 'Sitios'], tabs = $('#tabs'), pild = $('.pild'); let cat = 'Todos';
+const cats = ['Todos', 'Páginas', 'Tiendas', 'Sistemas'], tabs = $('#tabs'), pild = $('.pild'); let cat = 'Todos';
 cats.forEach(c => tabs.insertAdjacentHTML('beforeend', `<button aria-pressed="${c === cat}">${c}</button>`));
 const mide = () => { const b = $('[aria-pressed=true]', tabs); pild.style.cssText = `width:${b.offsetWidth}px;transform:translateX(${b.offsetLeft}px)`; };
 const filtra = () => { const q = $('#q').value.trim().toLowerCase(); let n = 0;
-  const hacer = () => { $$('#grid>li').forEach(l => { const s = (cat === 'Todos' || l.dataset.c === cat) && l.dataset.q.includes(q); l.hidden = !s; n += s; }); $('#vacio').hidden = n > 0; };
+  const hacer = () => { $$('#grid>li').forEach(l => { const s = (cat === 'Todos' || l.dataset.c.split('|').includes(cat)) && l.dataset.q.includes(q); l.hidden = !s; n += s; }); $('#vacio').hidden = n > 0; };
   mueve && document.startViewTransition ? document.startViewTransition(hacer) : hacer(); };
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.textContent; $$('button', tabs).forEach(x => x.setAttribute('aria-pressed', x === b)); mide(); filtra(); });
 document.fonts.ready.then(mide); addEventListener('resize', mide);

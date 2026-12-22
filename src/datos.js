@@ -1,14 +1,16 @@
 export const API = 'https://br-crimson-sunset-bmxslr0s-api.compute.c-18.us-east-1.aws.neon.tech';
+// [id, nombre, qué se entregó, filtros, descripción, enlace (vacío = sin enlace)]
 export const proyectos = [
-  ['ks-store','KS Store','Tiendas','Catálogo de gorras y tenis con carrito que envía el pedido por WhatsApp.','https://ks-store-0606.vercel.app'],
-  ['madrigales','Madrigales','Tiendas','Pastelería por encargo: el cliente elige el pastel, la fecha y confirma.','https://madrigales.vercel.app'],
-  ['deeremax','DeereMax','Sistemas','Control de empaque y rendimiento por productor, con entrada por huella.','https://deeremax.vercel.app'],
-  ['vive-y-canta','Vive y Canta','Sitios','Sitio del coro parroquial, con galería, cotizaciones y administración.','https://viveycanta.com'],
-  ['rega','Clínica Dental REGA','Sistemas','Expedientes, odontograma, agenda y caja para dos sucursales.','https://rega-eta.vercel.app'],
-  ['elixpix','ELIXPIX','Sistemas','App gratuita para firmar hasta cien fotos a la vez desde el teléfono.','https://elixpix.vercel.app'],
-  ['bufete','Bufete Martínez Muñoz','Sitios','Presencia en línea de una abogada: áreas de práctica, blog y consultas.','https://bufete-martinez-munoz.vercel.app'],
-  ['pollo-crispy','Pollo Crispy','Sistemas','Punto de venta y administración para varias sucursales.','https://pollocrispy.vercel.app'],
-].map(([id,n,c,d,u]) => ({id,n,c,d,u}));
+  ['madrigales','Madrigales','Página web y sistema completo',['Páginas','Tiendas','Sistemas'],'El cliente arma su pedido en la página. La pastelería lo maneja con caja, inventario, calendario y reportes.','https://madrigales.vercel.app'],
+  ['nani-cake','Nani Cake','Página web y sistema completo',['Páginas','Tiendas','Sistemas'],'Catálogo navideño con pedidos por WhatsApp y, por dentro, caja, productos, inventario y reportes.',''],
+  ['ks-store','KS Store','Tienda en línea y panel de administración',['Páginas','Tiendas','Sistemas'],'Gorras y tenis con carrito a WhatsApp. El panel controla productos, inventario y pedidos.','https://ks-store-0606.vercel.app'],
+  ['vive-y-canta','Vive y Canta','Página web y sistema completo',['Páginas','Sistemas'],'La página del coro para cotizar y su sistema de integrantes, finanzas y actividades.','https://viveycanta.com'],
+  ['deeremax','DeereMax','Sistema de gestión',['Sistemas'],'Control de empaque y rendimiento por productor, con entrada por huella.','https://deeremax.vercel.app'],
+  ['rega','Clínica Dental REGA','Sistema de gestión',['Sistemas'],'Expedientes, odontograma, agenda y caja para dos sucursales.','https://rega-eta.vercel.app'],
+  ['elixpix','ELIXPIX','Página web y app',['Páginas','Sistemas'],'App gratuita para firmar hasta cien fotos a la vez desde el teléfono.','https://elixpix.vercel.app'],
+  ['pollo-crispy','Pollo Crispy','Punto de venta',['Sistemas'],'Ventas y administración para varias sucursales.','https://pollocrispy.vercel.app'],
+  ['bufete','Bufete Martínez Muñoz','Página web',['Páginas'],'Presencia en línea de una abogada: áreas de práctica, blog y consultas.','https://bufete-martinez-munoz.vercel.app'],
+].map(([id,n,t,c,d,u]) => ({id,n,t,c,d,u}));
 export const servicios = [
   ['Páginas web','Un sitio rápido y claro, que se ve bien en el teléfono y aparece en Google.'],
   ['Tiendas en línea','Catálogo, carrito y pedidos que te llegan ordenados al WhatsApp.'],
