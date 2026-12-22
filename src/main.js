@@ -10,7 +10,6 @@ raiz.classList.toggle('quieto', !mueve);
 // ---------- contenido
 $('#anillo').innerHTML = proyectos.map((p, i) => `<div style="--i:${i};--n:${proyectos.length}"><img src="/img/${p.id}-m.webp" width="380" height="791" alt=""><img src="/img/iphone-atras.webp" width="380" height="791" alt=""></div>`).join('');
 $('#lista-serv').innerHTML = servicios.map(([t, d]) => `<li><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
-$('#ops').innerHTML = ['Página web', 'Tienda', 'Sistema', 'Otra cosa'].map((o, i) => `<label><input type="radio" name="servicio" value="${o}" ${i ? '' : 'checked'}><span>${o}</span></label>`).join('');
 const cora = 'M12 20.6C5.2 15.6 2.5 12.3 2.5 8.6 2.5 5.7 4.7 3.6 7.4 3.6c1.9 0 3.6 1 4.6 2.7 1-1.7 2.7-2.7 4.6-2.7 2.7 0 4.9 2.1 4.9 5 0 3.7-2.7 7-9.5 12Z';
 $('#grid').innerHTML = proyectos.map(p => `<li data-c="${p.c.join('|')}" data-q="${(p.n + ' ' + p.t + ' ' + p.c.join(' ') + ' ' + p.d).toLowerCase()}"><div class="disp">${p.u ? `<a class="foto" href="${p.u}" target="_blank" rel="noopener" aria-label="Abrir ${p.n}">` : '<div class="foto">'}<img src="/img/${p.id}.webp" width="1280" height="800" loading="lazy" alt="Pantalla de ${p.n}">${p.u ? '</a>' : '</div>'}<img class="fon" src="/img/${p.id}-m.webp" width="380" height="791" loading="lazy" alt="${p.n} en iPhone"></div><div class="pie"><div><h3>${p.n}</h3><p class="tipo">${p.t}</p><p>${p.d}</p></div>
 <button class="cor" data-id="${p.id}" aria-pressed="false" aria-label="Me gusta ${p.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="c-${p.id}"><path d="${cora}"/></clipPath><g clip-path="url(#c-${p.id})"><path class="liq" d="M-24 4q3-2.4 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0V30H-24Z"/></g><path class="bor" d="${cora}"/></svg><span></span></button></div></li>`).join('');
@@ -92,20 +91,5 @@ $$('.cor').forEach(b => { const id = b.dataset.id; b.setAttribute('aria-pressed'
     mios = on ? [...mios, id] : mios.filter(x => x !== id); guarda('om-likes', JSON.stringify(mios));
     try { const r = await fetch(API + '/likes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ proyecto: id, on }) }); if (r.ok) num(id, (await r.json()).n); } catch {} }; });
 fetch(API + '/likes').then(r => r.json()).then(l => l.forEach(x => num(x.proyecto, x.n))).catch(() => {});
-
-// ---------- formulario: botón a progreso y mantener para borrar
-const f = $('#form'), env = $('#env'), est = $('#estado'), espera = ms => new Promise(r => setTimeout(r, ms));
-const msj = { nombre: 'Escribí tu nombre.', contacto: 'Dejá un WhatsApp o un correo.', mensaje: 'Contame un poco de lo que necesitás.' };
-f.oninput = e => { e.target.removeAttribute('aria-invalid'); est.textContent = ''; };
-f.onsubmit = async e => { e.preventDefault(); if (env.dataset.e) return;
-  const d = Object.fromEntries(new FormData(f)), mal = $$('input[required],textarea', f).filter(c => c.value.trim().length < c.minLength);
-  mal.forEach(c => c.setAttribute('aria-invalid', 'true')); if (mal[0]) { mal[0].focus(); est.textContent = msj[mal[0].name]; return; }
-  env.dataset.e = 'va'; est.textContent = 'Enviando…'; let st = 0;
-  try { const [r] = await Promise.all([fetch(API + '/mensajes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) }), espera(1100)]); st = r.status; } catch {}
-  if (st === 201) { env.dataset.e = 'ok'; est.textContent = 'Mensaje recibido. Te respondo pronto.'; f.reset(); await espera(2600); }
-  else est.textContent = st === 429 ? 'Ya enviaste varios mensajes. Probá de nuevo en una hora.' : 'No se pudo enviar. Revisá tu conexión y volvé a intentar.';
-  delete env.dataset.e; };
-const bo = $('#borrar'); let tm; const ini = e => { if (e.type === 'keydown' && (e.repeat || ![' ', 'Enter'].includes(e.key))) return; bo.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => { f.reset(); $$('[aria-invalid]', f).forEach(c => c.removeAttribute('aria-invalid')); bo.classList.remove('on'); est.textContent = 'Formulario borrado.'; }, 1100); }, sue = () => { clearTimeout(tm); bo.classList.remove('on'); };
-bo.addEventListener('pointerdown', ini); bo.addEventListener('keydown', ini); ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(t => bo.addEventListener(t, sue)); bo.oncontextmenu = e => e.preventDefault();
 
 intro(!mueve).then(() => { document.body.classList.add('lista'); if (!corre) cuadro(); });
