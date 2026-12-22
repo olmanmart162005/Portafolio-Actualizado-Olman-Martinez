@@ -10,6 +10,7 @@ export const proyectos = [
   ['elixpix','ELIXPIX','Página web y app',['Páginas','Sistemas'],'App gratuita para firmar hasta cien fotos a la vez desde el teléfono.','https://elixpix.vercel.app'],
   ['pollo-crispy','Pollo Crispy','Punto de venta',['Sistemas'],'Ventas y administración para varias sucursales.','https://pollocrispy.vercel.app'],
   ['bufete','Bufete Martínez Muñoz','Página web',['Páginas'],'Presencia en línea de una abogada: áreas de práctica, blog y consultas.','https://bufete-martinez-munoz.vercel.app'],
+  ['bufete-flores','Bufete Flores Martínez','Página web',['Páginas'],'Diez áreas legales explicadas en palabras sencillas y consultas que llegan escritas al WhatsApp.','https://bufete-flores-martinez.vercel.app'],
 ].map(([id,n,t,c,d,u]) => ({id,n,t,c,d,u}));
 export const servicios = [
   ['Páginas web','Un sitio rápido y claro, que se ve bien en el teléfono y aparece en Google.'],
