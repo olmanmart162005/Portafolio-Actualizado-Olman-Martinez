@@ -8,16 +8,16 @@ const raiz = document.documentElement;
 raiz.classList.toggle('quieto', !mueve);
 
 // ---------- contenido
-$('#anillo').innerHTML = proyectos.map((p, i) => `<div style="--i:${i};--n:${proyectos.length}"><img src="/img/${p.id}-s.webp" width="560" height="350" alt=""><img src="/img/${p.id}-s.webp" width="560" height="350" alt=""></div>`).join('');
+$('#anillo').innerHTML = proyectos.map((p, i) => `<div style="--i:${i};--n:${proyectos.length}"><img src="/img/${p.id}-m.webp" width="380" height="791" alt=""><img src="/img/iphone-atras.webp" width="380" height="791" alt=""></div>`).join('');
 $('#lista-serv').innerHTML = servicios.map(([t, d]) => `<li><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
 $('#ops').innerHTML = ['Página web', 'Tienda', 'Sistema', 'Otra cosa'].map((o, i) => `<label><input type="radio" name="servicio" value="${o}" ${i ? '' : 'checked'}><span>${o}</span></label>`).join('');
 const cora = 'M12 20.6C5.2 15.6 2.5 12.3 2.5 8.6 2.5 5.7 4.7 3.6 7.4 3.6c1.9 0 3.6 1 4.6 2.7 1-1.7 2.7-2.7 4.6-2.7 2.7 0 4.9 2.1 4.9 5 0 3.7-2.7 7-9.5 12Z';
-$('#grid').innerHTML = proyectos.map(p => `<li data-c="${p.c.join('|')}" data-q="${(p.n + ' ' + p.t + ' ' + p.c.join(' ') + ' ' + p.d).toLowerCase()}">${p.u ? `<a class="foto" href="${p.u}" target="_blank" rel="noopener" aria-label="Abrir ${p.n}">` : '<div class="foto">'}<img src="/img/${p.id}.webp" width="1280" height="800" loading="lazy" alt="Pantalla de ${p.n}">${p.u ? '</a>' : '</div>'}<div class="pie"><div><h3>${p.n}</h3><p class="tipo">${p.t}</p><p>${p.d}</p></div>
+$('#grid').innerHTML = proyectos.map(p => `<li data-c="${p.c.join('|')}" data-q="${(p.n + ' ' + p.t + ' ' + p.c.join(' ') + ' ' + p.d).toLowerCase()}"><div class="disp">${p.u ? `<a class="foto" href="${p.u}" target="_blank" rel="noopener" aria-label="Abrir ${p.n}">` : '<div class="foto">'}<img src="/img/${p.id}.webp" width="1280" height="800" loading="lazy" alt="Pantalla de ${p.n}">${p.u ? '</a>' : '</div>'}<img class="fon" src="/img/${p.id}-m.webp" width="380" height="791" loading="lazy" alt="${p.n} en iPhone"></div><div class="pie"><div><h3>${p.n}</h3><p class="tipo">${p.t}</p><p>${p.d}</p></div>
 <button class="cor" data-id="${p.id}" aria-pressed="false" aria-label="Me gusta ${p.n}"><svg viewBox="0 0 24 24" aria-hidden="true"><clipPath id="c-${p.id}"><path d="${cora}"/></clipPath><g clip-path="url(#c-${p.id})"><path class="liq" d="M-24 4q3-2.4 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0V30H-24Z"/></g><path class="bor" d="${cora}"/></svg><span></span></button></div></li>`).join('');
 
 // ---------- esqueleto que revela
 const vis = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; vis.unobserve(e.target);
-  const im = $('img', e.target); im.loading = 'eager'; (im.complete ? Promise.resolve() : im.decode().catch(() => {})).then(() => e.target.classList.add('lista')); }), { rootMargin: '0px 0px -8% 0px' });
+  const im = $('img', e.target); im.loading = 'eager'; (im.complete ? Promise.resolve() : im.decode().catch(() => {})).then(() => e.target.parentNode.classList.add('lista')); }), { rootMargin: '0px 0px -8% 0px' });
 $$('.foto').forEach(f => vis.observe(f));
 
 // ---------- pestaña deslizante + búsqueda
@@ -50,6 +50,9 @@ if (matchMedia('(hover:hover)').matches) $$('.iman').forEach(b => {
   b.onpointermove = e => { if (!mueve) return; const r = b.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; b.style.transform = `translate(${x * .22}px,${y * .35}px)`; b.firstElementChild.style.transform = `translate(${x * .1}px,${y * .15}px)`; };
   b.onpointerleave = () => { b.style.transform = b.firstElementChild.style.transform = ''; };
 });
+
+// ---------- vidrio: el brillo sigue al puntero
+$$('.vidrio').forEach(v => v.addEventListener('pointermove', e => { const r = v.getBoundingClientRect(); v.style.setProperty('--mx', e.clientX - r.left + 'px'); v.style.setProperty('--my', e.clientY - r.top + 'px'); }));
 
 // ---------- palabras que se encienden
 const pal = $('#palabras'); pal.innerHTML = pal.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); const ws = $$('span', pal);
